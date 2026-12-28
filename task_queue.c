@@ -28,6 +28,12 @@ void initQueue( task_queue_t* q){
 	}
 }
 
+void freeQueue( task_queue_t* q){
+	free(q -> tasks);
+	free(q -> front);
+	free(q -> rear);
+}
+
 int isEmpty(task_queue_t* q) {
 	return (q -> rear -> ptr == q-> front -> ptr) && (q -> rear -> phase == q ->front -> phase);
 }
@@ -38,7 +44,6 @@ int isFull( task_queue_t* q ){
 
 int enqueue ( task_queue_t* q, task_t task) {
 	if( isFull(q)){
-		printf(" queue is full");
 		return -1;
 	}
 	q -> tasks[q -> rear -> ptr] = task;
@@ -52,15 +57,12 @@ int enqueue ( task_queue_t* q, task_t task) {
 
 int dequeue ( task_queue_t* q, task_t* task){
 	if( isEmpty(q) ) {
-		printf(" queue is empty");
 		return -1;
 	}
 	if (task != NULL) {
 		*task = q->tasks[q->front->ptr];
-//		memcpy(task, &q->tasks[q->front->ptr], sizeof(task_t));
 	}
 	else {
-		printf("task should not be NULL!");
 		return -2;
 	}
 	q-> front -> ptr = ( q -> front -> ptr + 1) % TASK_QUEUE_DEPTH;
@@ -70,5 +72,3 @@ int dequeue ( task_queue_t* q, task_t* task){
 	q -> num_of_entries--;
 	return 0;
 }
-
-

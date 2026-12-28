@@ -1,4 +1,12 @@
 << HDDSIM-TEST-RESULT >>
+Policy = fcfs
+Total Requests = 6
 Total Sectors = 89
-Total Time = 667 ms
+Total Time = 203.61 ms
+  Overhead = 180.00 ms
+  Seek = 0.00 ms
+  Rotation = 22.70 ms
+  Transfer = 0.91 ms
+Average Wait = 84.47 ms
+Average Response = 118.40 ms
 Total Power = 0.06 W
